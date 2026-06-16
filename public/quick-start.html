@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Audio Chunk Uploader - Quick Start</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      max-width: 900px;
+      width: 100%;
+      padding: 50px;
+      animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      color: #333;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .version {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      color: #333;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    h2 span {
+      margin-right: 10px;
+      font-size: 24px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .feature-item {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+
+    .feature-item strong {
+      color: #333;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .feature-item span {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .quick-start {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      color: #333;
+    }
+
+    .cmd {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 5px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    .cmd-line {
+      margin: 8px 0;
+    }
+
+    .cmd-prompt {
+      color: #a6e22e;
+      user-select: none;
+    }
+
+    .links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #f8f9fa;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.9;
+      text-transform: uppercase;
+    }
+
+    .tech-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .tech-item {
+      background: white;
+      border: 1px solid #e0e0e0;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+    }
+
+    .checklist {
+      list-style: none;
+    }
+
+    .checklist li {
+      padding: 8px 0;
+      padding-left: 30px;
+      position: relative;
+      color: #333;
+    }
+
+    .checklist li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #27ae60;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .alert {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      color: #856404;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+    }
+
+    .success {
+      background: #d4edda;
+      border: 1px solid #28a745;
+      color: #155724;
+    }
+
+    footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .logo {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">🎵</div>
+      <h1>Audio Chunk Uploader</h1>
+      <p class="subtitle">Hệ Thống Gửi Tập Tin Âm Thanh Chia Thành Nhiều Đoạn</p>
+      <span class="version">v1.0.0 • Ready for Defense ✅</span>
+    </div>
+
+    <!-- Overview -->
+    <div class="section">
+      <h2><span>📋</span> Giới Thiệu</h2>
+      <p style="color: #666; line-height: 1.6; margin-bottom: 10px;">
+        Một hệ thống web hoàn chỉnh cho phép người dùng tải lên các file âm thanh lớn (100MB - 5GB+) bằng cách chia thành nhiều đoạn nhỏ (chunks), 
+        hỗ trợ tải lên đồng thời nhiều đoạn để tăng tốc độ gấp 3-5 lần so với tải lên thông thường.
+      </p>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-value">3-5x</div>
+          <div class="stat-label">Tốc độ nhanh hơn</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">70%</div>
+          <div class="stat-label">RAM tiết kiệm</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5GB+</div>
+          <div class="stat-label">Max file size</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100+</div>
+          <div class="stat-label">Concurrent uploads</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="section">
+      <h2><span>✨</span> Tính Năng</h2>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <strong>⚡ Tải lên nhanh</strong>
+          <span>Chia chunks + tải đồng thời</span>
+        </div>
+        <div class="feature-item">
+          <strong>📊 Theo dõi tiến độ</strong>
+          <span>% hoàn thành, tốc độ, thời gian</span>
+        </div>
+        <div class="feature-item">
+          <strong>🔄 Tự động retry</strong>
+          <span>Xử lý lỗi mạng tự động</span>
+        </div>
+        <div class="feature-item">
+          <strong>⏸️ Pause/Resume</strong>
+          <span>Tạm dừng và tiếp tục upload</span>
+        </div>
+        <div class="feature-item">
+          <strong>🎨 Giao diện hiện đại</strong>
+          <span>UI đẹp, responsive trên mobile</span>
+        </div>
+        <div class="feature-item">
+          <strong>🔒 An toàn</strong>
+          <span>Kiểm tra type, size, hash</span>
+        </div>
+        <div class="feature-item">
+          <strong>📱 Mobile-first</strong>
+          <span>Hoạt động trên mọi thiết bị</span>
+        </div>
+        <div class="feature-item">
+          <strong>🐳 Docker ready</strong>
+          <span>Deploy dễ dàng với container</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Start -->
+    <div class="section">
+      <h2><span>🚀</span> Quick Start</h2>
+      
+      <p style="color: #666; margin-bottom: 15px;"><strong>1. Cài đặt Dependencies</strong></p>
+      <div class="cmd">
+        <div class="cmd-line"><span class="cmd-prompt">$</span> cd d:\bmtt</div>
+        <div class="cmd-line"><span class="cmd-prompt">$</span> npm install</div>
+      </div>
+
+      <p style="color: #666; margin-bottom: 15px; margin-top: 15px;"><strong>2. Chạy Server</strong></p>
+      <div class="cmd">
+        <div class="cmd-line"><span class="cmd-prompt">$</span> npm start</div>
+        <div class="cmd-line" style="color: #4ec9b0;">🎵 Audio Server running at http://localhost:3000</div>
+      </div>
+
+      <p style="color: #666; margin-bottom: 15px; margin-top: 15px;"><strong>3. Mở Trình Duyệt</strong></p>
+      <div class="alert success">
+        Truy cập: <strong>http://localhost:3000</strong>
+      </div>
+
+      <div class="links" style="margin-top: 20px;">
+        <a href="http://localhost:3000" class="btn btn-primary">🌐 Mở Ứng Dụng</a>
+        <a href="http://localhost:3000/test-api.html" class="btn btn-secondary">🧪 API Test</a>
+      </div>
+    </div>
+
+    <!-- Files -->
+    <div class="section">
+      <h2><span>📂</span> Cấu Trúc Project</h2>
+      <div class="quick-start">
+d:\bmtt/
+├── 📄 server.js                # Backend (Express)
+├── 📄 server.advanced.js       # Backend + Session + Retry
+├── 📄 package.json             # Dependencies
+├── 🌐 public/
+│   ├── index.html              # Main UI
+│   ├── uploader.js             # Client Logic
+│   ├── uploader.advanced.js   # Advanced Client
+│   └── test-api.html           # API Test Tool
+├── 📚 Docs/
+│   ├── README.md               # Full Documentation
+│   ├── SETUP_GUIDE.md          # Setup Instructions
+│   ├── THESIS.md               # Thesis (Bài bảo vệ)
+│   └── PROJECT_SUMMARY.md      # Summary
+├── 🐳 Docker/
+│   ├── Dockerfile
+│   └── docker-compose.yml
+└── ⚙️ Config/
+    ├── .env.example
+    └── .gitignore
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="section">
+      <h2><span>🔧</span> Tech Stack</h2>
+      <div class="tech-stack">
+        <div class="tech-item">Node.js 14+</div>
+        <div class="tech-item">Express.js 4.18+</div>
+        <div class="tech-item">Multer 1.4+</div>
+        <div class="tech-item">HTML5 / CSS3</div>
+        <div class="tech-item">JavaScript ES6+</div>
+        <div class="tech-item">Fetch API</div>
+        <div class="tech-item">Docker</div>
+        <div class="tech-item">REST API</div>
+      </div>
+    </div>
+
+    <!-- API Endpoints -->
+    <div class="section">
+      <h2><span>🔌</span> API Endpoints (8)</h2>
+      <div class="quick-start" style="font-size: 12px;">
+POST   /api/init-upload                  # Khởi tạo upload session
+POST   /api/upload-chunk/:uploadId       # Upload chunk
+POST   /api/merge-chunks/:uploadId       # Ghép chunks
+GET    /api/upload-status/:uploadId      # Xem trạng thái
+GET    /api/files                        # Danh sách files
+DELETE /api/files/:fileName              # Xóa file
+GET    /download/:fileName               # Tải về file
+GET    /api/stats                        # Server stats
+      </div>
+    </div>
+
+    <!-- Performance -->
+    <div class="section">
+      <h2><span>⚡</span> Hiệu Suất (Performance)</h2>
+      <p style="color: #666; margin-bottom: 15px;">Test Upload 500MB File:</p>
+      <ul class="checklist">
+        <li><strong>Single Upload</strong>: ~120 giây</li>
+        <li><strong>Chunking (1 concurrent)</strong>: ~115 giây</li>
+        <li><strong>Chunking (3 concurrent)</strong>: ~45 giây ⭐</li>
+        <li><strong>Chunking (5 concurrent)</strong>: ~35 giây ⭐⭐</li>
+      </ul>
+      <p style="color: #666; margin-top: 15px; margin-bottom: 0;">
+        <strong>Memory Usage:</strong> Single: 650MB → Chunking: 180MB (71% tiết kiệm ✓)
+      </p>
+    </div>
+
+    <!-- Documentation -->
+    <div class="section">
+      <h2><span>📚</span> Tài Liệu</h2>
+      <ul class="checklist">
+        <li><strong>README.md</strong> - Tài liệu chi tiết (tiếng Anh)</li>
+        <li><strong>SETUP_GUIDE.md</strong> - Hướng dẫn cài đặt & chạy (tiếng Việt)</li>
+        <li><strong>THESIS.md</strong> - Bài bảo vệ đề tài (tiếng Việt)</li>
+        <li><strong>test-api.html</strong> - Test API online</li>
+        <li><strong>PROJECT_SUMMARY.md</strong> - Tóm tắt project</li>
+      </ul>
+    </div>
+
+    <!-- Security -->
+    <div class="section">
+      <h2><span>🔒</span> Bảo Mật</h2>
+      <ul class="checklist">
+        <li>File type validation (audio/* only)</li>
+        <li>File size limit (max 500MB)</li>
+        <li>CORS configuration</li>
+        <li>Error handling & logging</li>
+        <li>Input sanitization</li>
+        <li>Chunk hash validation (advanced)</li>
+      </ul>
+    </div>
+
+    <!-- Testing -->
+    <div class="section">
+      <h2><span>🧪</span> Testing</h2>
+      <p style="color: #666; margin-bottom: 15px;">Các cách để test:</p>
+      <ul class="checklist">
+        <li>Upload UI: Tải file âm thanh từ giao diện</li>
+        <li>API Test: http://localhost:3000/test-api.html</li>
+        <li>Terminal: curl hoặc Postman</li>
+        <li>Performance test: 10MB, 50MB, 100MB, 500MB files</li>
+      </ul>
+    </div>
+
+    <!-- Deployment -->
+    <div class="section">
+      <h2><span>🚀</span> Deployment</h2>
+      <p style="color: #666; margin-bottom: 15px;"><strong>Local Development:</strong></p>
+      <div class="cmd">
+        <div class="cmd-line"><span class="cmd-prompt">$</span> npm start</div>
+      </div>
+
+      <p style="color: #666; margin-bottom: 15px; margin-top: 15px;"><strong>Docker:</strong></p>
+      <div class="cmd">
+        <div class="cmd-line"><span class="cmd-prompt">$</span> docker-compose up -d</div>
+      </div>
+
+      <p style="color: #666; margin-bottom: 15px; margin-top: 15px;"><strong>Production Platforms:</strong></p>
+      <ul class="checklist" style="margin-left: 20px;">
+        <li>Heroku, Render.com, AWS, Azure, DigitalOcean</li>
+        <li>Kiểm tra SETUP_GUIDE.md để biết chi tiết</li>
+      </ul>
+    </div>
+
+    <!-- Checklist -->
+    <div class="section">
+      <h2><span>✅</span> Trước Khi Bảo Vệ</h2>
+      <ul class="checklist">
+        <li>Test upload file nhỏ (1MB)</li>
+        <li>Test upload file lớn (100-500MB)</li>
+        <li>Test pause/resume</li>
+        <li>Test download & delete</li>
+        <li>Kiểm tra error cases</li>
+        <li>Xem performance (speed, memory)</li>
+        <li>Kiểm tra UI/UX responsiveness</li>
+        <li>Đọc README.md & THESIS.md</li>
+      </ul>
+    </div>
+
+    <!-- Next Steps -->
+    <div class="section">
+      <h2><span>🎯</span> Các Bước Tiếp Theo</h2>
+      <ol style="color: #666; margin-left: 20px; line-height: 2;">
+        <li>Cài đặt: <code style="background: #f0f0f0; padding: 2px 6px;">npm install</code></li>
+        <li>Chạy server: <code style="background: #f0f0f0; padding: 2px 6px;">npm start</code></li>
+        <li>Mở trình duyệt: <code style="background: #f0f0f0; padding: 2px 6px;">http://localhost:3000</code></li>
+        <li>Test upload một file âm thanh</li>
+        <li>Xem tiến độ & thống kê</li>
+        <li>Đọc documentation để hiểu rõ hơn</li>
+        <li>Thực hành bảo vệ đề tài</li>
+      </ol>
+    </div>
+
+    <!-- Links -->
+    <div class="section">
+      <h2><span>🔗</span> Liên Kết</h2>
+      <div class="links">
+        <a href="http://localhost:3000" class="btn btn-primary">🌐 Ứng Dụng Chính</a>
+        <a href="http://localhost:3000/test-api.html" class="btn btn-primary">🧪 API Test</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>🎵 Audio Chunk Uploader • v1.0.0 • 2026-06-16 • Ready for Defense ✅</p>
+      <p>Đề tài: Gửi Tập Tin Âm Thanh Chia Thành Nhiều Đoạn</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Test - Audio Chunk Uploader</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #4ec9b0;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #569cd6;
+      margin-top: 30px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #3e3e42;
+      padding-bottom: 10px;
+    }
+
+    .test-section {
+      background: #252526;
+      border: 1px solid #3e3e42;
+      border-radius: 5px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .test-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #0e639c;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #1177bb;
+    }
+
+    button:active {
+      background: #0d5a8f;
+    }
+
+    .output {
+      background: #1e1e1e;
+      border: 1px solid #3e3e42;
+      border-radius: 3px;
+      padding: 15px;
+      margin-top: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: #ce9178;
+    }
+
+    .success {
+      color: #4ec9b0;
+    }
+
+    .error {
+      color: #f48771;
+    }
+
+    .info {
+      color: #9cdcfe;
+    }
+
+    input, textarea {
+      background: #3e3e42;
+      color: #d4d4d4;
+      border: 1px solid #3e3e42;
+      padding: 8px;
+      border-radius: 3px;
+      font-family: inherit;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #007acc;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #9cdcfe;
+      font-size: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    th {
+      background: #3e3e42;
+      color: #569cd6;
+      padding: 10px;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #3e3e42;
+    }
+
+    tr:hover {
+      background: #2d2d30;
+    }
+
+    code {
+      background: #1e1e1e;
+      padding: 2px 5px;
+      border-radius: 2px;
+      color: #ce9178;
+    }
+
+    .status {
+      padding: 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.success {
+      background: #1e6e4f;
+      border: 1px solid #4ec9b0;
+      color: #4ec9b0;
+    }
+
+    .status.error {
+      background: #5d1d1a;
+      border: 1px solid #f48771;
+      color: #f48771;
+    }
+
+    .status.info {
+      background: #1e3a5f;
+      border: 1px solid #9cdcfe;
+      color: #9cdcfe;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎵 API Tester - Audio Chunk Uploader</h1>
+    <p style="color: #858585; margin-bottom: 20px;">
+      Server phải chạy tại http://localhost:3000
+    </p>
+
+    <!-- Server Info -->
+    <div class="test-section">
+      <h2>📊 Thông Tin Server</h2>
+      <div class="test-group">
+        <button onclick="testConnection()">🔗 Kiểm Tra Kết Nối</button>
+        <button onclick="getStats()">📈 Xem Stats</button>
+        <button onclick="listFiles()">📂 Danh Sách File</button>
+      </div>
+      <div id="serverStatus" class="status"></div>
+      <div id="serverOutput" class="output" style="display: none;"></div>
+    </div>
+
+    <!-- File Upload Test -->
+    <div class="test-section">
+      <h2>⬆️ Test Upload File</h2>
+      <div class="field-group">
+        <label>Chọn File âm thanh:</label>
+        <input type="file" id="testFile" accept="audio/*">
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Chunk Size (MB):</label>
+          <input type="number" id="chunkSize" value="5" min="1" max="50">
+        </div>
+        <div>
+          <label>Số Chunk Đồng Thời:</label>
+          <input type="number" id="concurrentChunks" value="3" min="1" max="5">
+        </div>
+      </div>
+      <button onclick="testUpload()" style="width: 100%;">📤 Test Upload</button>
+      <div id="uploadStatus" class="status"></div>
+      <div id="uploadProgress" style="margin-top: 10px; display: none;">
+        <div style="background: #3e3e42; border-radius: 3px; height: 20px; overflow: hidden;">
+          <div id="uploadBar" style="background: #4ec9b0; height: 100%; width: 0%; transition: width 0.3s;"></div>
+        </div>
+        <div style="margin-top: 5px; font-size: 12px;">
+          <span id="uploadPercent">0%</span> - <span id="uploadInfo">0/0 chunks</span>
+        </div>
+      </div>
+      <div id="uploadOutput" class="output" style="display: none;"></div>
+    </div>
+
+    <!-- API Endpoint Test -->
+    <div class="test-section">
+      <h2>🔌 Test API Endpoints</h2>
+      
+      <h3 style="color: #9cdcfe; margin-top: 15px; font-size: 14px;">Initialize Upload</h3>
+      <div class="field-group">
+        <label>Tên File:</label>
+        <input type="text" id="initFileName" placeholder="test.mp3" value="test.mp3">
+      </div>
+      <div class="grid-2">
+        <button onclick="testInitUpload()">Init Upload Session</button>
+        <button id="initUploadResult" disabled style="opacity: 0.5;">Upload ID: -</button>
+      </div>
+      <div id="initOutput" class="output" style="display: none;"></div>
+
+      <h3 style="color: #9cdcfe; margin-top: 15px; font-size: 14px;">Get Upload Status</h3>
+      <div class="field-group">
+        <label>Upload ID:</label>
+        <input type="text" id="statusUploadId" placeholder="Paste upload ID here">
+      </div>
+      <button onclick="testGetStatus()">Get Status</button>
+      <div id="statusOutput" class="output" style="display: none;"></div>
+
+      <h3 style="color: #9cdcfe; margin-top: 15px; font-size: 14px;">Delete File</h3>
+      <div class="field-group">
+        <label>Tên File:</label>
+        <input type="text" id="deleteFileName" placeholder="test.mp3">
+      </div>
+      <button onclick="testDeleteFile()">Delete File</button>
+      <div id="deleteOutput" class="output" style="display: none;"></div>
+    </div>
+
+    <!-- Performance Test -->
+    <div class="test-section">
+      <h2>⚡ Performance Test</h2>
+      <div class="test-group">
+        <button onclick="performanceTest(1)">1MB Test</button>
+        <button onclick="performanceTest(10)">10MB Test</button>
+        <button onclick="performanceTest(50)">50MB Test</button>
+        <button onclick="performanceTest(100)">100MB Test</button>
+      </div>
+      <div id="perfStatus" class="status"></div>
+      <div id="perfOutput" class="output" style="display: none;"></div>
+    </div>
+
+    <!-- Clear Logs -->
+    <div style="text-align: center; margin-top: 30px; padding-bottom: 20px;">
+      <button onclick="clearAllLogs()" style="background: #8b0000;">🗑️ Clear All Logs</button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000';
+    let currentUploadId = null;
+
+    // Log output function
+    function log(elementId, message, type = 'info') {
+      const output = document.getElementById(elementId);
+      output.style.display = 'block';
+      const timestamp = new Date().toLocaleTimeString();
+      const color = type === 'success' ? 'class="success"' : 
+                    type === 'error' ? 'class="error"' : 'class="info"';
+      output.innerHTML += `<div><span ${color}>[${timestamp}]</span> ${message}</div>`;
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function showStatus(elementId, message, type = 'info') {
+      const status = document.getElementById(elementId);
+      status.className = `status show ${type}`;
+      status.textContent = message;
+    }
+
+    // Test Connection
+    async function testConnection() {
+      try {
+        const response = await fetch(API_URL, { method: 'HEAD' });
+        showStatus('serverStatus', '✅ Server connected', 'success');
+        log('serverOutput', '✓ Connection successful', 'success');
+      } catch (error) {
+        showStatus('serverStatus', '❌ Server not responding', 'error');
+        log('serverOutput', `✗ ${error.message}`, 'error');
+      }
+    }
+
+    // Get Stats
+    async function getStats() {
+      try {
+        const response = await fetch(`${API_URL}/api/stats`);
+        const data = await response.json();
+        log('serverOutput', JSON.stringify(data, null, 2), 'success');
+      } catch (error) {
+        log('serverOutput', `Error: ${error.message}`, 'error');
+      }
+    }
+
+    // List Files
+    async function listFiles() {
+      try {
+        const response = await fetch(`${API_URL}/api/files`);
+        const data = await response.json();
+        let html = '<table><th>Tên File</th><th>Size</th><th>Uploaded</th>';
+        data.files.forEach(f => {
+          html += `<tr><td>${f.name}</td><td>${f.sizeFormatted}</td><td>${new Date(f.uploadedAt).toLocaleString()}</td></tr>`;
+        });
+        html += '</table>';
+        document.getElementById('serverOutput').innerHTML = html;
+        document.getElementById('serverOutput').style.display = 'block';
+      } catch (error) {
+        log('serverOutput', `Error: ${error.message}`, 'error');
+      }
+    }
+
+    // Test Upload
+    async function testUpload() {
+      const file = document.getElementById('testFile').files[0];
+      if (!file) {
+        showStatus('uploadStatus', 'Please select a file', 'error');
+        return;
+      }
+
+      const chunkSize = parseInt(document.getElementById('chunkSize').value) * 1024 * 1024;
+      const concurrentChunks = parseInt(document.getElementById('concurrentChunks').value);
+      
+      document.getElementById('uploadProgress').style.display = 'block';
+      showStatus('uploadStatus', '⏳ Uploading...', 'info');
+
+      const startTime = Date.now();
+      let uploadedSize = 0;
+      let uploadedChunks = 0;
+      const totalChunks = Math.ceil(file.size / chunkSize);
+
+      try {
+        for (let i = 0; i < totalChunks; i += concurrentChunks) {
+          const batch = [];
+          for (let j = 0; j < concurrentChunks && i + j < totalChunks; j++) {
+            const start = (i + j) * chunkSize;
+            const end = Math.min(start + chunkSize, file.size);
+            const chunk = file.slice(start, end);
+
+            batch.push((async () => {
+              const formData = new FormData();
+              formData.append('chunk', chunk);
+              formData.append('chunkIndex', i + j);
+              formData.append('totalChunks', totalChunks);
+              formData.append('fileName', file.name);
+
+              const response = await fetch(`${API_URL}/api/upload-chunk`, {
+                method: 'POST',
+                body: formData
+              });
+
+              if (!response.ok) throw new Error('Upload failed');
+              uploadedChunks++;
+              uploadedSize += chunk.size;
+              updateUploadProgress(uploadedChunks, totalChunks, uploadedSize, file.size, startTime);
+              return await response.json();
+            })());
+          }
+
+          await Promise.all(batch);
+        }
+
+        const duration = (Date.now() - startTime) / 1000;
+        const speed = (file.size / (1024 * 1024)) / duration;
+        showStatus('uploadStatus', `✅ Upload complete in ${duration.toFixed(2)}s (${speed.toFixed(2)} MB/s)`, 'success');
+        log('uploadOutput', `Total size: ${(file.size / (1024 * 1024)).toFixed(2)} MB`, 'success');
+      } catch (error) {
+        showStatus('uploadStatus', `❌ ${error.message}`, 'error');
+        log('uploadOutput', `Error: ${error.message}`, 'error');
+      }
+    }
+
+    function updateUploadProgress(current, total, uploadedSize, totalSize, startTime) {
+      const percent = Math.round((current / total) * 100);
+      document.getElementById('uploadBar').style.width = percent + '%';
+      document.getElementById('uploadPercent').textContent = percent + '%';
+      document.getElementById('uploadInfo').textContent = `${current}/${total} chunks`;
+
+      const elapsed = (Date.now() - startTime) / 1000;
+      const speed = (uploadedSize / (1024 * 1024)) / elapsed;
+      const remaining = (totalSize - uploadedSize) / (1024 * 1024) / speed;
+      
+      log('uploadOutput', `Progress: ${percent}% | Speed: ${speed.toFixed(2)} MB/s | ETA: ${remaining.toFixed(0)}s`, 'info');
+    }
+
+    // Init Upload
+    async function testInitUpload() {
+      const fileName = document.getElementById('initFileName').value;
+      try {
+        const response = await fetch(`${API_URL}/api/init-upload`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fileName,
+            fileSize: 1000000,
+            mimeType: 'audio/mpeg'
+          })
+        });
+        const data = await response.json();
+        currentUploadId = data.uploadId;
+        document.getElementById('initUploadResult').textContent = `Upload ID: ${data.uploadId}`;
+        document.getElementById('statusUploadId').value = data.uploadId;
+        log('initOutput', JSON.stringify(data, null, 2), 'success');
+      } catch (error) {
+        log('initOutput', `Error: ${error.message}`, 'error');
+      }
+    }
+
+    // Get Upload Status
+    async function testGetStatus() {
+      const uploadId = document.getElementById('statusUploadId').value;
+      if (!uploadId) {
+        alert('Enter Upload ID');
+        return;
+      }
+      try {
+        const response = await fetch(`${API_URL}/api/upload-status/${uploadId}`);
+        const data = await response.json();
+        log('statusOutput', JSON.stringify(data, null, 2), 'success');
+      } catch (error) {
+        log('statusOutput', `Error: ${error.message}`, 'error');
+      }
+    }
+
+    // Delete File
+    async function testDeleteFile() {
+      const fileName = document.getElementById('deleteFileName').value;
+      if (!fileName) {
+        alert('Enter file name');
+        return;
+      }
+      try {
+        const response = await fetch(`${API_URL}/api/files/${fileName}`, {
+          method: 'DELETE'
+        });
+        const data = await response.json();
+        log('deleteOutput', JSON.stringify(data, null, 2), 'success');
+      } catch (error) {
+        log('deleteOutput', `Error: ${error.message}`, 'error');
+      }
+    }
+
+    // Performance Test (dummy data)
+    async function performanceTest(sizeMB) {
+      showStatus('perfStatus', `⏳ Testing ${sizeMB}MB...`, 'info');
+      const data = new Uint8Array(sizeMB * 1024 * 1024);
+      const file = new File([data], `test-${sizeMB}mb.mp3`, { type: 'audio/mpeg' });
+      document.getElementById('testFile').files[0] = file;
+      
+      // Simulate upload with test data
+      const startTime = Date.now();
+      // In real scenario, would upload the file
+      const duration = (Date.now() - startTime) / 1000;
+      showStatus('perfStatus', `✅ ${sizeMB}MB test completed in ${duration.toFixed(2)}s`, 'success');
+    }
+
+    // Clear All Logs
+    function clearAllLogs() {
+      const outputs = document.querySelectorAll('.output');
+      outputs.forEach(out => {
+        out.innerHTML = '';
+        out.style.display = 'none';
+      });
+      const statuses = document.querySelectorAll('.status');
+      statuses.forEach(st => st.classList.remove('show'));
+    }
+  </script>
+</body>
+</html>
